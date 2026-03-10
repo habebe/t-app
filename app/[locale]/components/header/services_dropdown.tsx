@@ -20,18 +20,20 @@ export default function ServicesDropdown({
         <ChevronDownIcon className="h-3 w-3" />
       </PopoverButton>
       <PopoverPanel className="absolute left-0 top-full z-50 min-w-48 border-t-2 border-[#1b75bc] bg-white shadow-lg">
-        {({ close }) =>
-          items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href as Parameters<typeof Link>[0]["href"]}
-              onClick={() => close()}
-              className="block px-5 py-3 text-sm text-[#002147] hover:bg-[#1b75bc] hover:text-white transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))
-        }
+        {({ close }) => (
+          <>
+            {items.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href as Parameters<typeof Link>[0]["href"]}
+                onClick={() => close()}
+                className="block px-5 py-3 text-sm text-[#002147] hover:bg-[#1b75bc] hover:text-white transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </>
+        )}
       </PopoverPanel>
     </Popover>
   );
