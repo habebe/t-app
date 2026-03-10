@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@source "../../";
+
+body {
+  overflow-x: hidden;
+}
